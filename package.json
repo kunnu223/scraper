@@ -1,0 +1,32 @@
+{
+  "name": "job-agent",
+  "version": "2.0.0",
+  "description": "Autonomous AI job search agent — Modular Edition",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "dev": "node index.js --module dev",
+    "start": "node index.js",
+    "dashboard": "node server.js",
+    "discover": "node index.js --module jobs --action discover",
+    "score": "node index.js --module jobs --action score",
+    "apply": "node index.js --module jobs --action apply",
+    "reply": "node index.js --module jobs --action reply",
+    "full": "node index.js --module jobs --action full",
+    "stats": "node index.js --module jobs --action stats",
+    "hunt": "node index.js --module emails --action hunt",
+    "hunt:review": "node index.js --module emails --action review"
+  },
+  "dependencies": {
+    "axios": "^1.7.0",
+    "chalk": "^5.3.0",
+    "cheerio": "^1.0.0",
+    "dotenv": "^16.4.0",
+    "express": "^5.2.1",
+    "groq-sdk": "^0.9.0",
+    "imap": "^0.8.19",
+    "mailparser": "^3.7.0",
+    "node-cron": "^3.0.3",
+    "nodemailer": "^6.9.0"
+  }
+}

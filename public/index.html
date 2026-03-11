@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Agent Dashboard</title>
+  <meta name="description" content="Autonomous AI Job Agent Dashboard — Jobs & Email Hunter">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <header class="glass-header">
+    <div class="header-content">
+      <div class="logo">
+        <h1>🤖 Job Agent <span class="version">v2</span></h1>
+        <p class="subtitle">Mission Job Switch</p>
+      </div>
+
+      <div class="stats-bar" id="statsBar">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+
+    <!-- Tab Navigation -->
+    <nav class="tab-nav">
+      <button class="tab-btn active" data-tab="jobs" id="tabJobs">
+        <span class="tab-icon">💼</span> Jobs
+      </button>
+      <button class="tab-btn" data-tab="emails" id="tabEmails">
+        <span class="tab-icon">📧</span> Email Hunter
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ════════════════════════════════════════════════════ -->
+    <!--  JOBS TAB                                           -->
+    <!-- ════════════════════════════════════════════════════ -->
+    <section id="jobsSection" class="tab-content active">
+      <div class="controls layout-split">
+        <div class="filter-group">
+          <label>Min Score</label>
+          <select id="scoreFilter">
+            <option value="0">All Scores (1-10)</option>
+            <option value="6" selected>Good Fit (≥ 6)</option>
+            <option value="8">Top Picks (≥ 8)</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Status</label>
+          <select id="statusFilter">
+            <option value="all">All Jobs</option>
+            <option value="pending" selected>Pending Review</option>
+            <option value="applied">Applied</option>
+            <option value="skipped">Skipped</option>
+            <option value="bounced">Bounced</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Source</label>
+          <select id="sourceFilter">
+            <option value="all">All Sources</option>
+            <option value="linkedin">LinkedIn</option>
+            <option value="naukri">Naukri</option>
+            <option value="wellfound">Wellfound</option>
+            <option value="instahyre">Instahyre</option>
+            <option value="cutshort">Cutshort</option>
+            <option value="direct">Direct</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="jobs-grid" id="jobsGrid">
+        <div class="loading">Loading AI scores...</div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════ -->
+    <!--  EMAIL HUNTER TAB                                   -->
+    <!-- ════════════════════════════════════════════════════ -->
+    <section id="emailsSection" class="tab-content">
+      <div class="email-stats" id="emailStatsBar">
+        <!-- Rendered via JS -->
+      </div>
+
+      <div class="email-controls">
+        <button class="btn btn-apply" id="addEmailBtn" onclick="openAddEmailModal()">
+          + Add Email Manually
+        </button>
+      </div>
+
+      <div class="email-table-wrapper">
+        <table class="email-table" id="emailTable">
+          <thead>
+            <tr>
+              <th>Company</th>
+              <th>Email</th>
+              <th>Person</th>
+              <th>Title</th>
+              <th>Source</th>
+              <th>Confidence</th>
+              <th>Verified</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="emailTableBody">
+            <tr>
+              <td colspan="8" class="loading">No emails loaded yet.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Add Email Modal -->
+      <div class="modal-overlay" id="addEmailModal">
+        <div class="modal">
+          <h3>Add Email Manually</h3>
+          <div class="modal-field">
+            <label>Company Name</label>
+            <input type="text" id="modalCompany" placeholder="e.g. Simform">
+          </div>
+          <div class="modal-field">
+            <label>Email Address</label>
+            <input type="email" id="modalEmail" placeholder="e.g. hr@simform.com">
+          </div>
+          <div class="modal-field">
+            <label>Person Name (optional)</label>
+            <input type="text" id="modalPerson" placeholder="e.g. Priya Sharma">
+          </div>
+          <div class="modal-field">
+            <label>Title (optional)</label>
+            <input type="text" id="modalTitle" placeholder="e.g. HR Manager">
+          </div>
+          <div class="modal-actions">
+            <button class="btn btn-skip" onclick="closeAddEmailModal()">Cancel</button>
+            <button class="btn btn-apply" onclick="submitAddEmail()">Add Email</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
